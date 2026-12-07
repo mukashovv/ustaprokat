@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ustaprokat.mukashov.com/sitemap.xml
