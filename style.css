@@ -121,3 +121,13 @@ dialog{margin:auto;color:var(--navy);background:white;border:1px solid var(--lin
   .product-layout > .product-content { position: static; }
   .product-content .order-actions { margin-top: 18px; }
 }
+
+.card-cover {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #f5f7f9;
+}
+.card-cover .pic { background: transparent; }
+.card-cover .availability { margin-bottom: 0; }
+.product-page .detail-art { background: #f5f7f9; }
