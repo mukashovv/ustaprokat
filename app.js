@@ -29,9 +29,9 @@ function renderCatalog(){
   });
   $('#count').textContent=shown.length;
   $('#grid').innerHTML=shown.map((p,i)=>`<a class="card" href="tools/${p.id}.html" aria-label="Взять в аренду: ${p.name}">
-    <span class="pic ${inUsePhotos.has(p.id)?'action':''}"><img src="assets/${p.image || p.id + '.webp'}" alt="${p.name}" loading="${i<4?'eager':'lazy'}">${p.available ? '<span class="availability">Доступно для аренды</span>' : ''}</span>
+    ${p.available ? '<span class="availability">Доступно для аренды</span>' : ''}<span class="pic ${inUsePhotos.has(p.id)?'action':''}"><img src="assets/${p.image || p.id + '.webp'}" alt="${p.name}" loading="${i<4?'eager':'lazy'}"></span>
     <span class="card-info"><span class="category">${categories[p.cat]}</span><strong class="tool-name">${p.name}</strong><span class="model">${p.model}</span>${p.price ? `<span class="rental-price">${p.price}</span>` : ''}
-    <span class="card-bottom">Взять в аренду<span class="round-arrow">${icon('upRight')}</span></span></span></a>`).join('')||'<div class="empty">Инструменты не найдены<br><button id="reset">Сбросить поиск и фильтр</button></div>';
+    ${p.minDays ? `<span class="rental-term">От ${p.minDays} суток</span>` : ''}<span class="card-bottom">Взять в аренду<span class="round-arrow">${icon('upRight')}</span></span></span></a>`).join('')||'<div class="empty">Инструменты не найдены<br><button id="reset">Сбросить поиск и фильтр</button></div>';
   updateDateLinks();
   document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===category)));
 }
@@ -162,14 +162,17 @@ function renderCalendar(){
     const within=draftEnd&&key>draftStart&&key<draftEnd;
     return `<button class="day ${edge?'edge':''} ${within?'range':''} ${key===today?'today':''}" data-day="${key}" aria-label="${dateText(key,true)}" aria-pressed="${!!(edge||within)}" ${key<today?'disabled':''}>${i+1}</button>`;
   }).join('');
+  const minimumDays = selectedProduct?.minDays || 1;
+  const days = draftStart && draftEnd ? Math.round((Date.parse(draftEnd) - Date.parse(draftStart)) / 86400000) + 1 : 0;
+  const canBook = days >= minimumDays;
   const caption=draftStart&&!draftEnd?'Выберите последний день аренды':draftEnd?'Период выбран':'Выберите первый день аренды';
   dateDialog.innerHTML=`<header><h2 id="date-title">Даты аренды</h2>${closeButton}</header>
   <div class="date-bounds"><div><small>Начало аренды</small>${draftStart?dateText(draftStart):'Выберите дату'}</div><div><small>Конец аренды</small>${draftEnd?dateText(draftEnd):'Выберите дату'}</div></div>
   <div class="month-head"><button data-month="-1" class="icon-button" aria-label="Предыдущий месяц" ${visible<=today.slice(0,7)?'disabled':''}>${icon('left')}</button><strong>${month.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','')}</strong><button data-month="1" class="icon-button" aria-label="Следующий месяц">${icon('right')}</button></div>
   <div class="days">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(s=>'<small>'+s+'</small>').join('')}${'<span></span>'.repeat(blanks)}${cells}</div>
-  <p class="cal-tip" aria-live="polite">${caption}</p><div class="cal-foot"><button class="clear-date" data-clear>Сбросить</button>${selectedProduct && draftEnd
+  <p class="cal-tip" aria-live="polite">${draftEnd && !canBook ? 'Минимальный срок аренды — ' + minimumDays + ' суток' : caption}</p><div class="cal-foot"><button class="clear-date" data-clear>Сбросить</button>${selectedProduct && canBook
     ? `<a class="primary" id="book" href="${bookingUrl(draftStart, draftEnd)}" target="_blank" rel="noopener">Взять в аренду</a>`
-    : `<button class="primary" id="apply" ${!draftEnd?'disabled':''}>${selectedProduct?'Взять в аренду':'Применить'}</button>`}</div>`;
+    : `<button class="primary" id="apply" ${!canBook?'disabled':''}>${selectedProduct?'Взять в аренду':'Применить'}</button>`}</div>`;
 }
 function showInfo(key){
   const rent=key==='rent';

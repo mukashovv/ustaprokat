@@ -71,11 +71,10 @@ dialog{margin:auto;color:var(--navy);background:white;border:1px solid var(--lin
 
 .pic, .detail-art { position: relative; }
 .availability {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 1;
-  max-width: calc(100% - 16px);
+  display: block;
+  position: static;
+  align-self: flex-start;
+  margin: 8px;
   padding: 5px 8px;
   border-radius: 6px;
   background: #e7f3e9;
@@ -83,8 +82,11 @@ dialog{margin:auto;color:var(--navy);background:white;border:1px solid var(--lin
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
-  text-align: left;
 }
+.product-page .detail-art { flex-direction: column; align-items: center; }
+.detail-art .availability { margin: 0 0 12px; flex-shrink: 0; }
+.detail-art img { min-height: 0; width: 100%; flex: 1; object-fit: contain; }
+.rental-term { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
 .detail-art .availability { font-size: 14px; }
 
 .product-content dl div {
