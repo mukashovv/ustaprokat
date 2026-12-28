@@ -22,7 +22,7 @@ products.unshift({
   name: 'Перфоратор CROWN CT18026',
   cat: 'mount',
   model: 'CROWN CT18026 · SDS-Plus',
-  image: 'crown-ct18026.jpg',
+  image: 'crown-ct18026.webp',
   price: '500с./сутки',
   available: true,
   description: 'Перфоратор SDS-Plus для бурения, ударного бурения и долбления. Оснащён антивибрационной системой, предохранительной муфтой и мягкой резиновой рукояткой.',
@@ -48,7 +48,7 @@ products.unshift({
   name: 'Дисковая пила CROWN CT15188-190',
   cat: 'cut',
   model: 'CROWN CT15188-190',
-  image: 'crown-ct15188-190.png',
+  image: 'crown-ct15188-190.webp',
   price: '400с./сутки',
   available: true,
   description: 'Дисковая пила для работы с деревом с регулировкой глубины пропила и угла наклона. Дополнительная рукоятка с нескользящей накладкой помогает контролировать инструмент, параллельный упор — выполнять точный рез. Блокировка шпинделя упрощает замену диска. Предусмотрены воздушное охлаждение, фиксатор выключателя и дополнительная защита якоря.',
@@ -84,14 +84,14 @@ categories.transport = 'Перемещение грузов';
 categories.heating = 'Обогрев';
 products.unshift({
   id: 'pallet-truck', name: 'Гидравлическая тележка (рохля)',
-  cat: 'transport', model: 'Грузоподъёмность 2 т', image: 'pallet-truck.png',
+  cat: 'transport', model: 'Грузоподъёмность 2 т', image: 'pallet-truck.webp',
   available: true, price: '800с./сутки', minDays: 5,
   description: 'Гидравлическая тележка для перемещения грузов на поддонах. Грузоподъёмность — 2 тонны. Аренда от 5 суток.',
   type: 'Гидравлическая тележка', feature: '2 т', keywords: 'рохля рокла тележка паллеты поддоны склад',
   specs: [['Тип', 'Гидравлическая тележка'], ['Грузоподъёмность', '2 т'], ['Минимальный срок аренды', '5 суток']]
 }, {
   id: 'diesel-heater', name: 'Дизельная тепловая пушка',
-  cat: 'heating', model: 'ROLF TOP-DR50000 · 50 кВт', image: 'diesel-heater.png',
+  cat: 'heating', model: 'ROLF TOP-DR50000 · 50 кВт', image: 'diesel-heater.webp',
   available: true, price: '1000с./сутки', minDays: 10,
   description: 'Дизельная тепловая пушка ROLF TOP-DR50000 мощностью 50 кВт. Производительность по воздуху — 2000 м³/ч, объём топливного бака — 69 л. Аренда от 10 дней.',
   type: 'Дизельная тепловая пушка', feature: '50 кВт', keywords: 'дизель обогрев отопление пушка rolf ролф top dr50000',
@@ -100,9 +100,17 @@ products.unshift({
 
 products.unshift({
   id: 'craft-crt-2601', name: 'Перфоратор CRAFT CRT-2601',
-  cat: 'mount', model: 'CRAFT CRT-2601 · Сетевой', image: 'craft-crt-2601.png',
+  cat: 'mount', model: 'CRAFT CRT-2601 · Сетевой', image: 'craft-crt-2601.webp',
   available: true, price: '400с./сутки',
   description: 'Сетевой перфоратор для сверления отверстий под крепёж в бетоне и кирпиче. Боковая рукоятка помогает удерживать инструмент двумя руками.',
   type: 'Перфоратор', feature: 'Боковая рукоятка', keywords: 'крафт crt2601 crt 2601 бетон кирпич',
   specs: [['Бренд', 'CRAFT'], ['Модель', 'CRT-2601'], ['Питание', 'От сети'], ['Боковая рукоятка', 'Есть']]
+});
+
+products.unshift({
+ id:'laser-yellow',name:'Лазерный уровень',cat:'measure',model:'Жёлто-чёрный',image:'laser-yellow.webp',
+ available:true,price:'400с./сутки',
+ description:'Лазерный уровень для разметки при ремонте и монтажных работах. Модель и комплектацию можно уточнить при оформлении аренды.',
+ type:'Лазерный уровень',feature:'Лазерная разметка',keywords:'нивелир уровень лазер разметка жёлтый',
+ specs:[['Тип','Лазерный уровень'],['Назначение','Разметка']]
 });

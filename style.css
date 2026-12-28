@@ -133,13 +133,13 @@ dialog{margin:auto;color:var(--navy);background:white;border:1px solid var(--lin
 .product-page .detail-art { background: #f5f7f9; }
 
 /* Show only the tool below the wordmark on the square source photo. */
-.pic:has(> img[src$="craft-crt-2601.png"]),
-.product-page .detail-art:has(> img[src$="craft-crt-2601.png"]) {
+.pic:has(> img[src$="craft-crt-2601.webp"]),
+.product-page .detail-art:has(> img[src$="craft-crt-2601.webp"]) {
   container-type: size;
   overflow: hidden;
 }
-.pic img[src$="craft-crt-2601.png"],
-.product-page .detail-art img[src$="craft-crt-2601.png"] {
+.pic img[src$="craft-crt-2601.webp"],
+.product-page .detail-art img[src$="craft-crt-2601.webp"] {
   --side: min(100cqw, 140cqh);
   flex: none;
   width: var(--side);
@@ -147,7 +147,7 @@ dialog{margin:auto;color:var(--navy);background:white;border:1px solid var(--lin
   clip-path: inset(23% 0 5%);
   translate: 0 -9%;
 }
-.product-page .detail-art img[src$="craft-crt-2601.png"] {
+.product-page .detail-art img[src$="craft-crt-2601.webp"] {
   --side: min(100cqw, calc((100cqh - 36px) * 1.4));
   margin-block: auto;
   margin-top: calc((100cqh - 36px - var(--side)) / 2);
